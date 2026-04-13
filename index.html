@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: #ffd6e7;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+#rain-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+img {
+  width: 80%;
+  max-width: 260px;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: clamp(20px, 5vw, 28px);
+}
+
+/* 🔥 FONT BARU UNTUK TEKS KECIL */
+p, #typing {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 25px;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+/* 🔥 TEKS DIPERBESAR + LEBIH NYAMAN */
+#typing {
+  text-align: left;
+  max-width: 90%;
+  margin: auto;
+  font-size: 16px;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  line-height: 1.7;
+}
+
+#typing::-webkit-scrollbar {
+  width: 5px;
+}
+#typing::-webkit-scrollbar-thumb {
+  background: #ff4d88;
+  border-radius: 10px;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100px); }
+  100% { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div id="rain-container"></div>
+
+<div class="container" id="content">
+  <img src="bd.gif">
+  <h1>HAPPYY BIRTHDAYYYY SAYAANGG ACUUU GANTENKK ACUU💖</h1>
+  <p style="font-size: clamp(20px,6vw,40px);">૮ ˶ᵔ ᵕ ᵔ˶ ა 💗</p>
+  <p>there is something for u...</p>
+  <button onclick="nextPage(); playMusic()">tap &lt;3</button>
+</div>
+
+<script>
+let step = 1;
+
+function playMusic() {
+  document.getElementById("bgm").play();
+}
+
+startRain();
+
+function nextPage() {
+  const content = document.getElementById("content");
+  step++;
+
+  if (step === 2) {
+    content.innerHTML = `
+      <img src="clapping.gif">
+      <h1>Heruuu sayaaaaang 💕</h1>
+      <p>sayaaangg sudaa berusahaaa lebihh baikk yaa setiaap tahunnyaa.. sayaaangg akuu kerenn cekaliiiieee, happy birthday sayaaangg acuuu</p>
+      <button onclick="nextPage()">lanjut 💌</button>
+    `;
+  }
+
+  else if (step === 3) {
+    content.innerHTML = `
+      <img src="wop.gif">
+      <h1>kamu tau gaaa...</h1>
+      <p>makiin tambaahh umuuurr sayaangg acuuu makiiin gantengg makinn imutt, curaangg ihhh</p>
+      <button onclick="nextPage()">lanjut lagi 💖</button>
+    `;
+  }
+
+  else if (step === 4) {
+    content.innerHTML = `
+      <img src="letter.gif">
+      <h1>lop u...</h1>
+      <p>oteeyy inii terakhirr sayaaangg, akuu adaa sesuaatuu untukk birthdayy nyaa sayaaangg, dibacaaa pelann pelaan yaa sayaaanggacuuu🎂</p>
+      <button onclick="nextPage()">dikit lagi 🎀</button>
+    `;
+  }
+
+  else if (step === 5) {
+    content.innerHTML = `
+      <img src="bujank.png">
+      <h1>sayaang ituu pantess dapetinn semuaa cintaa di duniaaa harii inii dan selamaa lamanyaa happyy birthday cintaaaacuuuu🤍</h1>
+      <p>timaaciiiiw sayaangg sudaaa lahiir kee duniaa iniii <3i</p>
+      <button onclick="nextPage()">terakhir 💝</button>
+    `;
+  }
+
+  else if (step === 6) {
+    content.innerHTML = `
+      <img src="faggas.png">
+      <h1>setiap tahunn, sayaangg semakin bijak, semakin baik hatii sama semuaa orangg apalagii ke akuu, semakin luaaaarrrr biasaaaa happyy birthday, my boyy♡</h1>
+      <p>kalau ada yang tanya aku apa yang paling indah hari ini? jawabanku ya kamu, sayaang.</p>
+      <button onclick="nextPage()">lanjut 💌</button>
+    `;
+  }
+
+  else if (step === 7) {
+    content.innerHTML = `
+      <img src="faggas2.png">
+      <h1>akuu selalu sayaang ke heruuu setiaap harii nyaa daan setiaap haaarii teruss bertaambaah teruss sayaaaangg, aku gaakaan pernah bosenn ke sayaangg🥺🤍🤍</h1>
+      <p>it's your dayy, sayaangg. dibaca pelan pelan ajaa, aku punyaa surat kecill buatt Heruuu Hibatullah sayaanggnyaa acuu🎂</p>
+      <button onclick="nextPage()">lanjut 💌</button>
+    `;
+  }
+
+  else {
+    content.innerHTML = `
+      <h1>HAPPYY BIRTHDAYYYY GANTENGGKUUU SAYAANGGKUUU ヽ(●´ε｀●)ノ♡♡
+Heru Hibatullah 
+</h1>
+      <div id="typing"></div>
+    `;
+    startTyping();
+  }
+}
+
+const text = `it's your special day, sayaangg💐wish u all the best, cayaankk timaaciw yaah cayaank sudaa lahirr ke duniaa inii dan jadii pacaall terbaikk akuuuu. selamat bertumbuh jadi versinya sayaang yang lebih baikk setiap harinyaa, sayaanggkuu, cintakuu. panjang umur dan sehat selalu yaa cayaankk, biar kita bisa terus bareenggg🥺💗 harapan akuu di harii ulang tahunyaa heruu, apapunn yang heruu mintaa, carii dan harapkann, semoga satu per satu terwujud, hari ini dan seterusnyaa semogaa allah mengabulkan hal-hal baik yang benar-benar diinginkaan hatinyaa heruu cintaaacuu terus tumbuh, terus melangkah, dan terus berbahagiaa yaaa sayaanggg🫶🤍 sayaang pantess dapetinnn yangg lebihh baikkk, sayaangg berhargaaa, dan aku nggak pernah maluu punyaa sayaaanggg. aku justru mau pamerr ke duniaa, karenaa akuuu punyaa sayaaanggg terkadang memang cuma diri sendiri yang bisa diandalkan, tapi jangan pernah ngerasa sendirian yaa sayaaangg. ada banyak orang yang sayaangg samaa kamuu daan ada akuuu jugaaa. aku juga mintaa maaf yaah sayaangg, kalau selama ini belum bisa jadi pendengar yang baik belum bisa ngertiin kamu dengan baik. but ill try, sayaang. semoga hal baik selalu beriringan sama sayangg, semoga semesta selalu berpihak, dan langkah langakah sayaangg selalu dimudahhkann rezekinyaa dilancarkann. terus tumbuh terus melangkah, dan terus berbahagiaa yaa sayaangg🫶🤍 aku akaan selaluuu banggaaa dan support heruuuu, atas semuaa proses yangg udahhh sayang lewatinn. sayaangg acuuu hebattt bangetttttttt sayaang ituu berhargaa bangett buatt acuuu🤍 happy 22 years old sayaangg💐 aku akan selalu ada buat sayaangg, di setiap proses, di setiap hari, aku selalu sama sayaanggg💗💗 from ur pretty girlfriend 🧸`;
+
+function startTyping() {
+  let i = 0;
+  const el = document.getElementById("typing");
+
+  function type() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      el.scrollTop = el.scrollHeight;
+      i++;
+      setTimeout(type, 30);
+    }
+  }
+
+  type();
+}
+
+function startRain() {
+  const container = document.getElementById("rain-container");
+
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.classList.add("emoji");
+    e.innerHTML = ["💖","🎀","✨","💗","🎁","💞","🌸"][Math.floor(Math.random()*7)];
+    e.style.left = Math.random() * window.innerWidth + "px";
+    e.style.animationDuration = (3 + Math.random()*3) + "s";
+    container.appendChild(e);
+    setTimeout(() => e.remove(), 6000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
